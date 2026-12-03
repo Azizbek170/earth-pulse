@@ -71,3 +71,51 @@ The world map is a raster from [Natural Earth](https://www.naturalearthdata.com/
 (Natural Earth I with Shaded Relief and Water, 1:50m, public domain). The original is a
 10800 x 5400 equirectangular image that covers longitude -180 to 180 and latitude 90 to -90.
 It was reduced to 2048 x 1024 and saved as `assets/images/world-map.jpg` (about 180 KB).
+
+## Member C: data, geo math and map
+
+Members B and C worked on a shared computer.
+
+Role C covers the data and the result area:
+
+- `src/lib/usgs.js`: builds the request URL, calls `fetch`, normalizes GeoJSON into events and
+  turns failures into errors with a kind (`http`, `network`, `abort`, `parse`).
+- `src/lib/geo.js`: map projection, haversine distance, marker radius, depth classes and
+  statistics.
+- `src/hooks/useEarthquakes.js`: request state (idle, loading, success, empty, error) and
+  cancellation of the previous request with `AbortController`.
+- `src/components/MapView.jsx`: SVG markers on the Natural Earth image. The hook also returns
+  the searched `city`, and `MapView` has an optional `city` prop for the city marker.
+- Tests: `npm test` runs `src/lib/usgs.test.js` and `src/lib/geo.test.js`. The tests replace
+  `fetch` with a fake, so they do not use the network.
+
+### USGS API behavior (checked with curl on 2026-12-03)
+
+| Request | Result |
+|---|---|
+| `format=geojson&limit=1&minmagnitude=5` | HTTP 200 with one feature |
+| `format=geojson`, 50 km around Almaty, magnitude 9, last 30 days | HTTP **200** with `"features": []` (not 204) |
+| Same request **without** `format` | HTTP 204 with an empty body |
+| `format=geojson&limit=20001` | HTTP 400 with a plain-text message: `Bad limit value "20001"` |
+
+So an empty result has two forms. With `format=geojson` it is a normal 200 answer with an empty
+list. A 204 can still happen, so the code checks `response.status === 204` before
+`response.json()`. Both cases show the "empty" state.
+
+Other facts the code relies on: `time` is in milliseconds, coordinates are
+`[longitude, latitude, depth]`, `fetch` does not reject on HTTP errors, and a date-only
+`endtime` means the start of that day, so the app sends the end date plus one day.
+
+### AI disclosure (member C)
+
+Claude Code (Anthropic) wrote the first version of all role C files: `usgs.js`, `geo.js`, their
+tests, `useEarthquakes.js`, `MapView.jsx`, the small changes in `EventList.jsx`, `App.jsx` and
+`styles.css`, the map image conversion, this section and `docs/verification-C.md`. It also made
+the commits and pushed the branch under my Git account (commits name Claude as co-author). It ran
+the tests and a headless browser check. I gave the task and the rules.
+
+I still have to check by hand: a real search in my own browser, the keyboard use of the markers
+(Tab, Enter, Space), the loading, empty and error states with the network off, and the map
+position of two or three cities. I also have to be able to explain `fetch` with 204 and
+`response.ok`, `AbortController`, the projection formula, the haversine formula, the GeoJSON
+coordinate order and the React effect cleanup.
