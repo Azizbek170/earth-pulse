@@ -1,9 +1,10 @@
 /*
  * File: src/components/EventList.jsx - list of earthquakes
- * Authors: [fill in names]
+ * Authors: [fill in names], Adil
  * Course: PED 379
  * Midterm 2 Project
  */
+import { depthClass } from '../lib/geo.js';
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: '2-digit',
@@ -13,11 +14,16 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
 });
 
-// TODO (member C): may move this to src/lib/geo.js and reuse it for the markers.
+const DEPTH_NAMES = {
+  'depth-shallow': 'Shallow',
+  'depth-medium': 'Medium',
+  'depth-deep': 'Deep',
+};
+
+// The depth bands come from src/lib/geo.js, the same function the map markers use.
 function getDepthBand(depthKm) {
-  if (depthKm < 70) return { name: 'Shallow', className: 'depth-shallow' };
-  if (depthKm < 300) return { name: 'Medium', className: 'depth-medium' };
-  return { name: 'Deep', className: 'depth-deep' };
+  const className = depthClass(depthKm);
+  return { name: DEPTH_NAMES[className], className };
 }
 
 // USGS can send an event without a magnitude.

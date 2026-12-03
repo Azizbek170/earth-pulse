@@ -437,6 +437,13 @@ select[aria-invalid='true'] {
   outline-offset: 2px;
 }
 
+.city-marker {
+  fill: var(--color-accent);
+  stroke: var(--color-text);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
 .marker-ring {
   fill: none;
   stroke: var(--color-accent);
