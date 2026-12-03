@@ -148,7 +148,12 @@ export default function App() {
         {/* The order here is also the visual order and the Tab order. */}
         <div className="results">
           <StatusView status={status} message={message} count={events.length} />
-          <MapView events={events} selectedId={selectedId} onSelect={setSelectedId} />
+          <MapView
+            events={events}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+            city={search.city}
+          />
           <Stats stats={stats} />
           <EventList events={events} selectedId={selectedId} onSelect={setSelectedId} />
         </div>

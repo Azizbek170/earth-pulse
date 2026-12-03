@@ -25,9 +25,10 @@ function errorMessage(error) {
   return MESSAGES.other; // other HTTP codes (404, 429...) and unreadable answers
 }
 
-const IDLE = { status: 'idle', events: [], stats: null, message: '' };
+const IDLE = { status: 'idle', events: [], stats: null, message: '', city: null };
 
-// Returns { status, events, stats, message, search }.
+// Returns { status, events, stats, message, search, city }.
+//   city:    the city of the latest search ({ name, lat, lon }) or null. Extra field for the map.
 //   status:  'idle' | 'loading' | 'success' | 'empty' | 'error'
 //   search:  async function that takes
 //            { city: { name, lat, lon }, radiusKm, minMagnitude, startDate, endDate, limit }
@@ -49,7 +50,8 @@ export default function useEarthquakes() {
     const controller = new AbortController();
     controllerRef.current = controller;
 
-    setState({ status: 'loading', events: [], stats: null, message: '' });
+    const { city } = params;
+    setState({ status: 'loading', events: [], stats: null, message: '', city });
 
     try {
       const events = await fetchEarthquakes(params, controller.signal);
@@ -57,7 +59,7 @@ export default function useEarthquakes() {
       if (controllerRef.current !== controller) return;
 
       if (events.length === 0) {
-        setState({ status: 'empty', events: [], stats: null, message: MESSAGES.empty });
+        setState({ status: 'empty', events: [], stats: null, message: MESSAGES.empty, city });
         return;
       }
       const noun = events.length === 1 ? 'earthquake' : 'earthquakes';
@@ -65,12 +67,13 @@ export default function useEarthquakes() {
         status: 'success',
         events,
         stats: computeStats(events),
-        message: `Found ${events.length} ${noun} near ${params.city.name}.`,
+        message: `Found ${events.length} ${noun} near ${city.name}.`,
+        city,
       });
     } catch (error) {
       // A cancelled request is not an error for the user.
       if (error?.kind === 'abort' || controllerRef.current !== controller) return;
-      setState({ status: 'error', events: [], stats: null, message: errorMessage(error) });
+      setState({ status: 'error', events: [], stats: null, message: errorMessage(error), city });
     }
   }, []);
 

@@ -64,3 +64,10 @@ TODO: describe how AI tools were used.
 
 Design notes: [tokens](docs/design/tokens.md),
 [decisions and exported frames](docs/design/design-decisions.md).
+
+## Map image
+
+The world map is a raster from [Natural Earth](https://www.naturalearthdata.com/)
+(Natural Earth I with Shaded Relief and Water, 1:50m, public domain). The original is a
+10800 x 5400 equirectangular image that covers longitude -180 to 180 and latitude 90 to -90.
+It was reduced to 2048 x 1024 and saved as `assets/images/world-map.jpg` (about 180 KB).
