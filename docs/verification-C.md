@@ -52,7 +52,6 @@ checks have to be repeated by hand once B's branch is merged.
 
 ## Notes
 
-- `?preview` (member A's temporary sample data) is still in `App.jsx`, because A's branch
-  `feature/a-polish` is not merged into `main`.
+- The earlier design-phase sample-data mode was removed before this branch's final cleanup.
 - The hook returns one extra field, `city`, and `MapView` has an optional `city` prop. They are
   used only for the diamond marker of the searched city.

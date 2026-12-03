@@ -62,8 +62,8 @@ Today's date in the examples is called `TODAY`. Use the real date of your comput
 
 ## 4. Four screen states
 
-The states need member C's real `useEarthquakes` hook. Before that, `?preview=loading`,
-`?preview=empty`, `?preview=error` and `?preview` (success) show made-up data.
+The states use real requests to the USGS API through member C's `useEarthquakes` hook. The
+sample-data design mode was removed before final integration.
 
 | # | State | How to make it | Expected result |
 |---|---|---|---|

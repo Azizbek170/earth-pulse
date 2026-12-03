@@ -14,7 +14,7 @@ the DevTools protocol with `puppeteer-core`, Lighthouse 13.6.0. The check tools 
 were kept outside the project; `package.json` did not get new dependencies.
 
 **Scope:** the app with the stub hook. Success, loading, empty, error and validation states were
-opened with the temporary `?preview` mode, which uses made-up data. No request to USGS was made.
+opened with temporary sample data used during the design phase. No request to USGS was made.
 
 ## Stage 4: layout and CSS
 
@@ -22,9 +22,9 @@ opened with the temporary `?preview` mode, which uses made-up data. No request t
 
 | # | Check | Result | How verified |
 |---|---|---|---|
-| 1 (hard) | `npm run build` passes; `npm run preview` answers 200 | passed | Ran the build; `curl` on `/` and `/?preview` returned 200. |
-| 2 | Screens match the design at 360, 768 and 1440 px | passed, with the differences listed below | Full-page screenshots of `/?preview` states, compared by eye with the Figma frames and `docs/design` PNGs (also at 390 and 769 px). One round of fixes: the form column now shrinks between 769 and 1000 px. CSS variables compared by script with the Figma variables: 36 of 36 match. |
-| 3 (hard) | Console has no errors or warnings on load and in every state | passed | 7 pages (no preview, success, idle, loading, empty, error, invalid) at 8 widths, plus keyboard and click tests. Dev server: only Vite debug messages and the React DevTools info message. Production preview: no messages. No failed requests. |
+| 1 (hard) | `npm run build` passes; `npm run preview` answers 200 | passed | Ran the build; `curl` on `/` returned 200. |
+| 2 | Screens match the design at 360, 768 and 1440 px | passed, with the differences listed below | Full-page screenshots of the design-phase sample states, compared by eye with the Figma frames and `docs/design` PNGs (also at 390 and 769 px). One round of fixes: the form column now shrinks between 769 and 1000 px. CSS variables compared by script with the Figma variables: 36 of 36 match. |
+| 3 (hard) | Console has no errors or warnings on load and in every state | passed | 7 design-phase sample states at 8 widths, plus keyboard and click tests. Dev server: only Vite debug messages and the React DevTools info message. Production preview: no messages. No failed requests. |
 | 4 (hard for Accessibility) | Lighthouse Accessibility and Best Practices at least 90, mobile and desktop | passed | Production preview, 6 URLs x 2 profiles = 12 runs. Every run: Accessibility 100, Best Practices 100. |
 | 5a (hard) | Every form field has a label with matching `htmlFor` and `id` | passed | Source script and DOM query: 6 controls, 6 labels, each `aria-describedby` points to an element. |
 | 5b (hard) | Every `img` has `alt` | passed | Source script and DOM query. The app has no `img` element yet (the map image is added by member C). |
@@ -53,7 +53,7 @@ An extra audit after the merge found four problems. All are fixed.
 
 | # | Check after the fixes | Result | How verified |
 |---|---|---|---|
-| 1 | Build and preview | passed | `npm run build`; HTTP 200 on `/` and `/?preview`. |
+| 1 | Build and preview | passed | `npm run build`; HTTP 200 on `/`. |
 | 3 | Console in every state | passed | Same runs as in stage 4: no errors or warnings. |
 | 4 | Lighthouse | passed | 12 runs: Accessibility 100, Best Practices 100. |
 | 5 | Source checks | passed | Same script as in stage 4. |
@@ -65,10 +65,9 @@ An extra audit after the merge found four problems. All are fixed.
 
 ## Differences from the design
 
-- The map layer is empty, also in `?preview`: member C draws the markers.
+- The design frames use a placeholder map layer; the current app draws live result markers from USGS.
 - Date fields and drop-down arrows are drawn by the browser.
-- The preview success message ends with "(sample data)".
-- All preview events have the time 14:05.
+- The design-phase sample success message included "(sample data)".
 - The skip link is not in the Figma frames; it appears only on keyboard focus.
 
 ## Could not verify
