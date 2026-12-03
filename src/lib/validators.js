@@ -110,7 +110,7 @@ function checkLimit(values, errors) {
 function checkOneDate(values, errors, field, label, todayDay) {
   const text = clean(values[field]);
   if (text === '') {
-    errors[field] = `Choose a ${label} date.`;
+    errors[field] = `Choose the ${label} date.`;
     return null;
   }
   const day = parseDay(text);

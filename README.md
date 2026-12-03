@@ -52,11 +52,25 @@ copyright The Inter Project Authors, under the
 
 ## Group members and roles
 
-TODO: add member names and roles.
+TODO: add the names and roles of members A and C.
+
+- **Member B (Birzhan): form and validation.** City list (`src/lib/cities.js`), form checks
+  (`src/lib/validators.js` and its tests), form logic (`src/hooks/useSearchForm.js`), accessible
+  error messages, and the manual test checklist (`docs/test-checklist.md`).
+
+Members B and C worked on a shared computer.
 
 ## AI disclosure
 
-TODO: describe how AI tools were used.
+TODO: members A and C add their own parts.
+
+**Member B (form and validation).** Claude Code (Anthropic) wrote the first version of the city
+list, `validators.js`, `validators.test.js`, the `useSearchForm.js` hook, the small changes in
+`SearchForm.jsx` and `App.jsx`, `docs/test-checklist.md` and `docs/verification-B.md`. I gave the
+task and the rules, and I read and approved each stage. Claude Code checked the code with
+automatic tests and a headless browser, but I still have to repeat the checklist by hand, check
+the city coordinates, and make sure I can explain every function (validation, controlled inputs,
+`preventDefault`, ARIA attributes, dates) to the instructor.
 
 ## Design link
 
