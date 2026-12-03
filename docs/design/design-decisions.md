@@ -19,15 +19,14 @@ Figma file: https://www.figma.com/design/doVXWP7Fp5gYIZd0TKlfd0
 
 **All data in the frames and PNG files is made up.** The event names ("Sample place A"), dates,
 magnitudes, depths, distances, statistics and marker positions are not real earthquakes.
-The same sample data appears in the temporary `?preview` mode of the app. The map is a
-placeholder rectangle.
+The sample data documents the design references only; it is not a mode of the current app.
 
 ## Differences between the app and the frames
 
 - Date fields use the browser date picker, so the date format and the picker icon follow the browser language.
 - Drop-down arrows are drawn by the browser.
 - A "Skip to search form" link appears at the top left when it gets keyboard focus.
-- Map markers are drawn later by member C. Until then the map layer is empty, also in `?preview`.
+- The current app draws live result markers from the USGS response; the design frames show placeholder map artwork.
 
 ## Exported frames
 

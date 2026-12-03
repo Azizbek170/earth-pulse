@@ -37,7 +37,7 @@ the check (`grep console src` finds nothing). No request to USGS was made.
 | 13 | A valid submit calls `search` with the contract object | passed | Tokyo, 1200, 4.5, 250 gave `{"city":{"name":"Tokyo","lat":35.69,"lon":139.69},"radiusKm":1200,"minMagnitude":4.5,"startDate":"2026-11-03","endDate":"2026-12-03","limit":250}`: numbers are numbers, dates are `YYYY-MM-DD`, keys in contract order. |
 | 14 | No search call when the form is invalid | passed | The call counter stayed 0 in every failed case. |
 | 15 | Fixing one field clears only its error | passed | Four wrong fields, then the radius was fixed: the radius error disappeared, the magnitude error stayed. |
-| 16 | The submit button is disabled in the loading state | passed | Opened `?preview=loading` (made by member A, it feeds `status: 'loading'` through `App`): `disabled` is true and the text is "Searching…". With `?preview=idle` the button is enabled. |
+| 16 | The submit button is disabled in the loading state | passed | The design-phase loading sample fed `status: 'loading'` through `App`: `disabled` is true and the text is "Searching…". With the idle sample the button is enabled. |
 | 17 | The form can be sent with the keyboard only (Tab and Enter) | passed | Selected "Tokyo" in the list by typing, moved with Tab to every field, typed both dates, reached the button with Tab, pressed Enter. The search call was correct. No mouse was used. |
 | 18 | No errors in the console | passed | Collected `console.error` and `pageerror` during all checks: the list was empty. |
 | 19 | No temporary `console.log` left in the repository | passed | `grep -rn "console\." src` found nothing. |
