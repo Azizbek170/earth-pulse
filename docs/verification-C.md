@@ -19,7 +19,7 @@ checks have to be repeated by hand once B's branch is merged.
 | # | Check | Result | How it was checked |
 |---|---|---|---|
 | 1 | `npm test` passes | passed | 25 tests (13 in `usgs.test.js`, 12 in `geo.test.js`) |
-| 2 | `npm run build` passes | passed | Vite build, no warnings |
+| 2 | `npm run build` passes | passed | Vite build, no warnings (`grep -ci warn` on the output gives 0) |
 | 3 | Real request from localhost works (CORS) | passed | Almaty, 1000 km, magnitude 3, 30 days: HTTP 200, events shown |
 | 4 | Marker count equals event count | passed | 27 markers, 27 features in the response |
 | 5 | List row count equals event count | passed | 27 rows |
@@ -37,10 +37,11 @@ checks have to be repeated by hand once B's branch is merged.
 | 17 | No console errors | passed | Success, empty, keyboard, cancellation and mobile runs: none. With the network blocked, Chrome itself logs one line, `Failed to load resource: net::ERR_INTERNET_DISCONNECTED`. The app code logs nothing |
 | 18 | No temporary `console.log` | passed | `grep -rn "console\." src` finds nothing |
 | 19 | No new dependencies | passed | `git diff main -- package.json` adds only the `test` script |
-| 20 | Commit authors | passed | `git log main..HEAD --format='%an %ae'` shows only Adil, 240116021@sdu.edu.kz |
+| 20 | Commit authors | passed | `git log main..HEAD --format='%an %ae'` shows only one author: Adil (the member's own git identity) |
 | 21 | Map image covers -180..180 and -90..90 | passed | World file of the original: pixel size 1/30 degree, 10800 x 5400, top-left corner at -180 / 90. The resized file is 2048 x 1024, 181 KB, checked by eye |
 | 22 | Real phone, screen reader, Firefox or Safari | not checked | Only headless Chrome at 1280 px and 390 px wide |
 | 23 | Browser checks on `main` without a local merge | not checked | B's form is not in `main` yet, see the note above |
+| 24 | Merge with the other branches | passed | In a temporary worktree: `feature/a-polish` and `feature/b-form-validation` each merge with this branch without conflicts. With all three, only `README.md` conflicts, and that conflict is between A and B (both edit the TODO lines). This branch adds its README text at the end of the file. After the merge: 52 tests pass, build passes |
 
 ## API facts found while checking
 
