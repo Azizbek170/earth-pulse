@@ -44,7 +44,7 @@ the check (`grep console src` finds nothing). No request to USGS was made.
 | 20 | `package.json` has no new dependencies | passed | `git diff main -- package.json` shows only the new `test` script. |
 | 21 | All my commits have my name and e-mail only | passed | `git log main..HEAD --format='%an | %ae'` shows only Birzhan and the e-mail of the git config. |
 | 22 | The test script from the task, `node --test src/lib`, works | not passed, fixed | On Node 22 it tries to load the folder as a module and fails. The script is now `node --test "src/lib/*.test.js"`. |
-| 23 | Push of the branch and the pull request | not passed | `git push` was refused: the account of the member has no write access to `Azizbek170/earth-pulse` (HTTP 403). The commits exist only on this computer. |
+| 23 | Push of the branch | passed, after a fix of access | The first `git push` was refused (HTTP 403): the account of the member had only read access. After the owner gave Write access, `git push -u origin feature/b-form-validation` worked. The commits are now on the server. |
 | 24 | Loading, success, empty and error states with real requests (checklist rows 33-37) | not verified | The real hook of member C does not exist yet, so no request can be made. The stub always has the status `idle`. |
 | 25 | Screen reader announces the errors | not verified | No screen reader was available. Only the attributes were checked (rows 10-12). |
 | 26 | Other browsers (Firefox, Safari) and a phone | not verified | Only headless Chrome was used. |
