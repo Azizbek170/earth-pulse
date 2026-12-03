@@ -1,6 +1,6 @@
 /*
  * File: src/App.jsx - page layout that connects the components
- * Authors: [fill in names]
+ * Authors: [fill in names], Birzhan
  * Course: PED 379
  * Midterm 2 Project
  */

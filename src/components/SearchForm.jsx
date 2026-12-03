@@ -1,6 +1,6 @@
 /*
  * File: src/components/SearchForm.jsx - earthquake search form (markup)
- * Authors: [fill in names]
+ * Authors: [fill in names], Birzhan
  * Course: PED 379
  * Midterm 2 Project
  */
