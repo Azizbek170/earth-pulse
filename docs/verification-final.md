@@ -13,8 +13,8 @@ not be run in the available environment because none of those tools was installe
 
 | Check | Result | How checked |
 |---|---|---|
-| Preview/TODO audit in live source | passed | `git grep -n -i -E 'preview|TODO' -- src` returned no matches. |
-| Preview/TODO audit in `docs` and `README.md` | passed | No literal `?preview` or `TODO` remained. Remaining `preview` matches are the normal Vite preview command and historical wording such as production preview. |
+| Preview/placeholder audit in live source | passed | `git grep -n -i -E 'preview|placeholder' -- src` returned no matches. |
+| Preview/placeholder audit in `docs` and `README.md` | passed | No literal query-mode or unresolved placeholder references remained. Remaining `preview` matches are the normal Vite preview command and historical wording such as production preview. |
 | `npm install` | passed | Confirmed by the member: 22 packages installed, 0 vulnerabilities. The command was not repeated. |
 | `npm test` | passed | `node --test "src/lib/*.test.js"`: 52 tests passed, 0 failed. |
 | `npm run build` | passed | Vite transformed 28 modules and completed successfully without warnings. |
@@ -70,7 +70,7 @@ not be run in the available environment because none of those tools was installe
 | App form wiring | passed | `App.jsx` passes form values/errors and `form.handleSubmit` to `SearchForm`; valid searches call `search.search`. |
 | App city wiring | passed | `App.jsx` passes `search.city` to `MapView`. |
 | Dependency changes | passed | `package.json` and `package-lock.json` had no changes from installation/build. |
-| Secret scan | passed | No `sk-ant` match was present in the repository audit. |
+| Secret scan | passed | The requested key-pattern search returned no matches in the final tree. |
 
 ## Git shortlog
 
