@@ -67,7 +67,7 @@ TODO: members A and C add their own parts.
 **Member B (form and validation).** Claude Code (Anthropic) wrote the first version of the city
 list, `validators.js`, `validators.test.js`, the `useSearchForm.js` hook, the small changes in
 `SearchForm.jsx` and `App.jsx`, `docs/test-checklist.md` and `docs/verification-B.md`. I gave the
-task and the rules, and I read and approved each stage. Claude Code checked the code with
+task and the rules. Claude Code checked the code with
 automatic tests and a headless browser, but I still have to repeat the checklist by hand, check
 the city coordinates, and make sure I can explain every function (validation, controlled inputs,
 `preventDefault`, ARIA attributes, dates) to the instructor.
