@@ -5,18 +5,7 @@
  * Midterm 2 Project
  */
 
-// TODO (member B): move the city list to src/lib and add lat and lon for each city.
-const CITY_NAMES = [
-  'Almaty',
-  'Astana',
-  'Shymkent',
-  'Bishkek',
-  'Tashkent',
-  'Istanbul',
-  'Tokyo',
-  'Santiago',
-  'San Francisco',
-];
+import { CITIES } from '../lib/cities.js';
 
 // The error text under one field. It stays in the page, even when it is empty,
 // so that screen readers notice when a message appears.
@@ -51,9 +40,9 @@ export default function SearchForm({ values, errors, onChange, onSubmit, disable
               aria-describedby="cityName-error"
             >
               <option value="">Choose a city</option>
-              {CITY_NAMES.map((city) => (
-                <option key={city} value={city}>
-                  {city}
+              {CITIES.map((city) => (
+                <option key={city.name} value={city.name}>
+                  {city.name}
                 </option>
               ))}
             </select>

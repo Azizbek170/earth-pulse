@@ -11,6 +11,7 @@ import SearchForm from './components/SearchForm.jsx';
 import Stats from './components/Stats.jsx';
 import StatusView from './components/StatusView.jsx';
 import useEarthquakes from './hooks/useEarthquakes.js';
+import useSearchForm from './hooks/useSearchForm.js';
 
 // All form values are strings because the inputs are controlled.
 const INITIAL_VALUES = {
@@ -89,22 +90,15 @@ export default function App() {
   const preview = previewName === null ? null : getPreview(previewName);
   const { status, events, stats, message } = preview ?? search;
 
-  // Temporary form state. Member B replaces it with the real form logic.
-  const [values, setValues] = useState(preview?.values ?? INITIAL_VALUES);
-  const errors = preview?.errors ?? {};
+  // Form logic: values, validation errors and the submit handler. It calls search only for valid data.
+  const form = useSearchForm({
+    initialValues: preview?.values ?? INITIAL_VALUES,
+    onSearch: search.search,
+  });
+  // The made-up errors of ?preview=invalid are shown instead of the real ones.
+  const errors = preview?.errors ?? form.errors;
 
   const [selectedId, setSelectedId] = useState(preview?.events[0]?.id ?? null);
-
-  // Contract: SearchForm passes the native browser event to both handlers.
-  function handleChange(event) {
-    const { name, value } = event.target;
-    setValues((previous) => ({ ...previous, [name]: value }));
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    // TODO (member B): validate the values, then call search.search(params).
-  }
 
   return (
     <>
@@ -139,10 +133,10 @@ export default function App() {
 
       <main>
         <SearchForm
-          values={values}
+          values={form.values}
           errors={errors}
-          onChange={handleChange}
-          onSubmit={handleSubmit}
+          onChange={form.handleChange}
+          onSubmit={form.handleSubmit}
           disabled={status === 'loading'}
         />
         {/* The order here is also the visual order and the Tab order. */}
