@@ -58,8 +58,16 @@ copyright The Inter Project Authors, under the
 | Member | Role |
 |---|---|
 | A: TODO name | Design (Figma), semantic HTML markup, CSS, responsive layout, accessibility |
-| B: TODO name | TODO |
+| B: Birzhan | Form and validation |
 | C: TODO name | TODO |
+
+TODO: add the names of members A and C and the role of member C.
+
+- **Member B (Birzhan): form and validation.** City list (`src/lib/cities.js`), form checks
+  (`src/lib/validators.js` and its tests), form logic (`src/hooks/useSearchForm.js`), accessible
+  error messages, and the manual test checklist (`docs/test-checklist.md`).
+
+Members B and C worked on a shared computer.
 
 ## AI disclosure
 
@@ -81,7 +89,17 @@ I used Claude Code (an AI assistant) for this part, and it produced most of the 
   part, test with a screen reader, a real phone and another browser, and fill in the names.
   When this text was written, I had not edited these repository files by hand.
 
-TODO: members B and C add their own paragraphs.
+### Member B (form and validation)
+
+Claude Code (Anthropic) wrote the first version of the city
+list, `validators.js`, `validators.test.js`, the `useSearchForm.js` hook, the small changes in
+`SearchForm.jsx` and `App.jsx`, `docs/test-checklist.md` and `docs/verification-B.md`. I gave the
+task and the rules. Claude Code checked the code with
+automatic tests and a headless browser, but I still have to repeat the checklist by hand, check
+the city coordinates, and make sure I can explain every function (validation, controlled inputs,
+`preventDefault`, ARIA attributes, dates) to the instructor.
+
+TODO: member C adds their own paragraph.
 
 ## Design link
 
