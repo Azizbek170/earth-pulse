@@ -217,50 +217,6 @@ export function fitBounds(city, radiusKm, options) {
   );
 }
 
-const OFFSET_DIRECTIONS = [
-  [0, 0],
-  [1, 0],
-  [-1, 0],
-  [0, 1],
-  [0, -1],
-  [1, 1],
-  [-1, 1],
-  [1, -1],
-  [-1, -1],
-  [2, 0],
-  [-2, 0],
-  [0, 2],
-  [0, -2],
-  [2, 2],
-  [-2, 2],
-  [2, -2],
-  [-2, -2],
-];
-
-export function layoutMarkers(events, width, height, gap = 4) {
-  const placed = [];
-  const ordered = [...events].sort((a, b) => (b.magnitude ?? 0) - (a.magnitude ?? 0));
-  for (const event of ordered) {
-    const anchor = projectLonLat(event.lon, event.lat, width, height);
-    const radius = markerRadius(event.magnitude ?? 0);
-    let position = anchor;
-    for (const [directionX, directionY] of OFFSET_DIRECTIONS) {
-      const candidate = { x: anchor.x + directionX * (radius + gap), y: anchor.y + directionY * (radius + gap) };
-      const clear = placed.every((item) => {
-        const distance = Math.hypot(candidate.x - item.x, candidate.y - item.y);
-        return distance >= radius + item.radius + gap;
-      });
-      if (clear) {
-        position = candidate;
-        break;
-      }
-    }
-    const marker = { event, x: position.x, y: position.y, anchorX: anchor.x, anchorY: anchor.y, radius };
-    placed.push(marker);
-  }
-  return placed;
-}
-
 // CSS class for the depth band. The colors and outlines are defined in styles.css.
 // A missing depth (null) is shown as shallow.
 export function depthClass(depthKm) {

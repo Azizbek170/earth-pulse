@@ -12,7 +12,6 @@ import {
   depthClass,
   fitBounds,
   haversineKm,
-  layoutMarkers,
   markerRadius,
   panViewport,
   projectLonLat,
@@ -198,18 +197,6 @@ test('fitBounds: the viewport never leaves the map and its margin', () => {
     assert.ok(view.x + view.width <= 1032 + 1e-9);
     assert.ok(view.y + view.height <= 532 + 1e-9);
   }
-});
-
-test('layoutMarkers separates overlapping events deterministically', () => {
-  const events = [
-    { id: 'a', lon: 10, lat: 20, magnitude: 4 },
-    { id: 'b', lon: 10, lat: 20, magnitude: 3 },
-  ];
-  const first = layoutMarkers(events, 1000, 500);
-  const second = layoutMarkers(events, 1000, 500);
-  assert.deepEqual(first, second);
-  assert.notDeepEqual(first[0].x, first[1].x);
-  assert.ok(Math.hypot(first[0].x - first[1].x, first[0].y - first[1].y) >= first[0].radius + first[1].radius + 4);
 });
 
 test('depthClass: band borders', () => {
