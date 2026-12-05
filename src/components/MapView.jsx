@@ -277,9 +277,7 @@ export default function MapView({ events, selectedId, onSelect, city = null, rad
     setDrag(null);
   }
 
-  const frameClass = ['map-frame', drag ? 'map-frame--dragging' : '', zoomPercent > 100 ? 'map-frame--zoomed' : '']
-    .filter(Boolean)
-    .join(' ');
+  const frameClass = drag ? 'map-frame map-frame--dragging' : 'map-frame';
 
   return (
     <section id="map" aria-labelledby="map-title">
