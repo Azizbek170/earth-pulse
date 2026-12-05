@@ -70,6 +70,11 @@
   --marker-m4: 24;
   --marker-m6: 32;
 
+  /* The visible map size in map units: 1000 x 500 plus a 32 unit margin on each side.
+     Keep equal to MAP_WIDTH, MAP_HEIGHT and MAP_MARGIN in MapView.jsx. */
+  --map-view-width: 1064;
+  --map-view-height: 564;
+
   --content-max: 1440px;
 }
 
@@ -403,30 +408,20 @@ select[aria-invalid='true'] {
 
 .map-frame {
   position: relative;
-  aspect-ratio: 2 / 1;
-  /* Visible, so a marker or focus ring at the map edge (the date line) is not cut off. */
-  overflow: visible;
+  aspect-ratio: var(--map-view-width) / var(--map-view-height);
+  /* Hidden: when the map is zoomed, the picture and the markers outside the frame must not show.
+     The 32 unit margin in MapView.jsx keeps markers at the map edge whole. */
+  overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-map);
 }
 
-.map-image,
 .map-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-/* The frame no longer clips, so the picture rounds its own corners. */
-.map-image {
-  border-radius: calc(var(--radius-md) - 1px);
-}
-
-/* An SVG hides what is outside its box by default. Markers must not be hidden. */
-.map-layer {
-  overflow: visible;
 }
 
 .map-placeholder {
@@ -441,7 +436,18 @@ select[aria-invalid='true'] {
 /* Classes for the markers that member C draws. */
 .map-layer {
   cursor: grab;
+  /* A finger can scroll the page over the map and pinch to zoom the page. */
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Zoomed in: a finger drags the map in every direction. The page scrolls from outside the map. */
+.map-frame--zoomed .map-layer {
   touch-action: none;
+}
+
+.map-frame:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .map-layer [role='button'] {
@@ -457,26 +463,19 @@ select[aria-invalid='true'] {
   cursor: grabbing;
 }
 
-.map-controls {
-  position: absolute;
-  z-index: 2;
-  top: var(--space-3);
-  right: var(--space-3);
+.map-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  gap: var(--space-2);
 }
 
-.map-controls button {
+.map-toolbar button {
   min-width: var(--size-touch);
   min-height: var(--size-touch);
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
@@ -484,9 +483,15 @@ select[aria-invalid='true'] {
   cursor: pointer;
 }
 
-.map-controls button:focus-visible {
+.map-toolbar button:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.map-help {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
 }
 
 .map-zoom {
@@ -505,14 +510,6 @@ select[aria-invalid='true'] {
   pointer-events: none;
 }
 
-.marker-leader {
-  stroke: var(--color-text-muted);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-  vector-effect: non-scaling-stroke;
-  pointer-events: none;
-}
-
 .legend__radius {
   width: 24px;
   height: 0;
@@ -520,15 +517,13 @@ select[aria-invalid='true'] {
 }
 
 @media (forced-colors: active) {
-  .map-controls,
-  .map-controls button {
+  .map-toolbar button {
     border-color: ButtonText;
     background: Canvas;
     color: ButtonText;
   }
 
-  .search-radius,
-  .marker-leader {
+  .search-radius {
     stroke: CanvasText;
   }
 
@@ -539,7 +534,7 @@ select[aria-invalid='true'] {
 
 @media (prefers-reduced-motion: reduce) {
   .map-layer,
-  .map-controls button {
+  .map-toolbar button {
     transition: none;
   }
 }
@@ -648,10 +643,11 @@ main:has(.status--loading) .map-frame::after {
   gap: var(--space-2);
 }
 
-/* Same size as a map marker: diameter in map units, plus the 2px outline. */
+/* Same size as a map marker at zoom 1: diameter in map units, plus the outline.
+   100cqw is the map width, which shows --map-view-width map units. */
 .legend__circle {
   flex: none;
-  width: calc(var(--diameter) * 0.1cqw + 2px);
+  width: calc(var(--diameter) * 100cqw / var(--map-view-width) + 2px);
   aspect-ratio: 1;
   border: 2px solid var(--color-text);
   border-radius: 50%;
