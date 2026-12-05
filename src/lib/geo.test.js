@@ -6,7 +6,17 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeStats, depthClass, haversineKm, markerRadius, projectLonLat } from './geo.js';
+import {
+  clampViewport,
+  computeStats,
+  depthClass,
+  haversineKm,
+  markerRadius,
+  panViewport,
+  projectLonLat,
+  radiusPolygonPoints,
+  zoomViewport,
+} from './geo.js';
 
 test('projection: (0, 0) is the center of a 1000 x 500 map', () => {
   assert.deepEqual(projectLonLat(0, 0, 1000, 500), { x: 500, y: 250 });
@@ -39,6 +49,34 @@ test('markerRadius: 0, 5 and a negative magnitude', () => {
   assert.equal(markerRadius(0), 4);
   assert.equal(markerRadius(5), 14);
   assert.equal(markerRadius(-1.5), 4);
+});
+
+test('radius polygon surrounds the city projection', () => {
+  const points = radiusPolygonPoints({ lat: 43.23, lon: 76.95 }, 1000, 1000, 500, 4);
+  assert.equal(points.split(' ').length, 4);
+  const coordinates = points.split(' ').map((point) => point.split(',').map(Number));
+  const city = projectLonLat(76.95, 43.23, 1000, 500);
+  assert.ok(coordinates[0][1] < city.y);
+  assert.ok(coordinates[1][0] > city.x);
+  assert.ok(coordinates[2][1] > city.y);
+  assert.ok(coordinates[3][0] < city.x);
+});
+
+test('viewport helpers stay inside the world and zoom around an anchor', () => {
+  const world = { x: 0, y: 0, width: 1000, height: 500 };
+  assert.deepEqual(clampViewport({ x: -20, y: 30, width: 1200, height: 600 }, 1000, 500), world);
+  assert.deepEqual(zoomViewport(world, 2, 500, 250, 1000, 500), {
+    x: 250,
+    y: 125,
+    width: 500,
+    height: 250,
+  });
+  assert.deepEqual(panViewport({ x: 250, y: 125, width: 500, height: 250 }, 100, -50, 1000, 500), {
+    x: 350,
+    y: 75,
+    width: 500,
+    height: 250,
+  });
 });
 
 test('depthClass: band borders', () => {

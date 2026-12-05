@@ -36,6 +36,62 @@ export function markerRadius(magnitude) {
   return 4 + 2 * Math.max(0, magnitude);
 }
 
+function destinationPoint(lat, lon, distanceKm, bearing) {
+  const angularDistance = distanceKm / EARTH_RADIUS_KM;
+  const latitude = toRadians(lat);
+  const longitude = toRadians(lon);
+  const bearingRadians = toRadians(bearing);
+  const destinationLatitude = Math.asin(
+    Math.sin(latitude) * Math.cos(angularDistance) +
+      Math.cos(latitude) * Math.sin(angularDistance) * Math.cos(bearingRadians),
+  );
+  const destinationLongitude =
+    longitude +
+    Math.atan2(
+      Math.sin(bearingRadians) * Math.sin(angularDistance) * Math.cos(latitude),
+      Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(destinationLatitude),
+    );
+  const normalizedLongitude = ((destinationLongitude * 180) / Math.PI + 540) % 360 - 180;
+  return { lat: (destinationLatitude * 180) / Math.PI, lon: normalizedLongitude };
+}
+
+export function radiusPolygonPoints(city, radiusKm, width, height, steps = 72) {
+  if (!city || !Number.isFinite(radiusKm) || radiusKm <= 0 || steps < 3) return '';
+  return Array.from({ length: steps }, (_, index) => {
+    const point = destinationPoint(city.lat, city.lon, radiusKm, (index / steps) * 360);
+    const projected = projectLonLat(point.lon, point.lat, width, height);
+    return `${projected.x},${projected.y}`;
+  }).join(' ');
+}
+
+export function clampViewport(viewport, width, height) {
+  const nextWidth = Math.min(width, Math.max(1, viewport.width));
+  const nextHeight = Math.min(height, Math.max(1, viewport.height));
+  return {
+    x: Math.min(width - nextWidth, Math.max(0, viewport.x)),
+    y: Math.min(height - nextHeight, Math.max(0, viewport.y)),
+    width: nextWidth,
+    height: nextHeight,
+  };
+}
+
+export function zoomViewport(viewport, factor, anchorX, anchorY, width, height) {
+  if (!Number.isFinite(factor) || factor <= 0) return clampViewport(viewport, width, height);
+  const nextWidth = viewport.width / factor;
+  const nextHeight = viewport.height / factor;
+  const nextX = anchorX - (anchorX - viewport.x) / factor;
+  const nextY = anchorY - (anchorY - viewport.y) / factor;
+  return clampViewport(
+    { x: nextX, y: nextY, width: nextWidth, height: nextHeight },
+    width,
+    height,
+  );
+}
+
+export function panViewport(viewport, dx, dy, width, height) {
+  return clampViewport({ ...viewport, x: viewport.x + dx, y: viewport.y + dy }, width, height);
+}
+
 // CSS class for the depth band. The colors and outlines are defined in styles.css.
 // A missing depth (null) is shown as shallow.
 export function depthClass(depthKm) {
