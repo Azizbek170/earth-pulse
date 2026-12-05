@@ -25,7 +25,7 @@ function errorMessage(error) {
   return MESSAGES.other; // other HTTP codes (404, 429...) and unreadable answers
 }
 
-const IDLE = { status: 'idle', events: [], stats: null, message: '', city: null };
+const IDLE = { status: 'idle', events: [], stats: null, message: '', city: null, radiusKm: null };
 
 // Returns { status, events, stats, message, search, city }.
 //   city:    the city of the latest search ({ name, lat, lon }) or null. Extra field for the map.
@@ -50,8 +50,8 @@ export default function useEarthquakes() {
     const controller = new AbortController();
     controllerRef.current = controller;
 
-    const { city } = params;
-    setState({ status: 'loading', events: [], stats: null, message: '', city });
+    const { city, radiusKm } = params;
+    setState({ status: 'loading', events: [], stats: null, message: '', city, radiusKm });
 
     try {
       const events = await fetchEarthquakes(params, controller.signal);
@@ -59,7 +59,7 @@ export default function useEarthquakes() {
       if (controllerRef.current !== controller) return;
 
       if (events.length === 0) {
-        setState({ status: 'empty', events: [], stats: null, message: MESSAGES.empty, city });
+        setState({ status: 'empty', events: [], stats: null, message: MESSAGES.empty, city, radiusKm });
         return;
       }
       const noun = events.length === 1 ? 'earthquake' : 'earthquakes';
@@ -69,11 +69,12 @@ export default function useEarthquakes() {
         stats: computeStats(events),
         message: `Found ${events.length} ${noun} near ${city.name}.`,
         city,
+        radiusKm,
       });
     } catch (error) {
       // A cancelled request is not an error for the user.
       if (error?.kind === 'abort' || controllerRef.current !== controller) return;
-      setState({ status: 'error', events: [], stats: null, message: errorMessage(error), city });
+      setState({ status: 'error', events: [], stats: null, message: errorMessage(error), city, radiusKm });
     }
   }, []);
 

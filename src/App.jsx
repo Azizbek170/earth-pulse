@@ -26,7 +26,7 @@ const INITIAL_VALUES = {
 export default function App() {
   const search = useEarthquakes();
 
-  const { status, events, stats, message } = search;
+  const { status, events, stats, message, radiusKm } = search;
 
   // Form logic: values, validation errors and the submit handler. It calls search only for valid data.
   const form = useSearchForm({
@@ -87,6 +87,7 @@ export default function App() {
             selectedId={selectedId}
             onSelect={setSelectedId}
             city={search.city}
+            radiusKm={radiusKm}
           />
           <Stats stats={stats} />
           <EventList events={events} selectedId={selectedId} onSelect={setSelectedId} />
