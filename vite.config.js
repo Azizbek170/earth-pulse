@@ -1,6 +1,6 @@
 /*
  * File: vite.config.js - Vite build tool settings
- * Authors: [fill in names]
+ * Authors: Azizbek
  * Course: PED 379
  * Midterm 2 Project
  */

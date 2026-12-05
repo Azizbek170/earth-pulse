@@ -1,6 +1,6 @@
 <!--
 File: docs/design/tokens.md - design tokens (Figma variables and CSS names)
-Authors: [fill in names]
+Authors: Azizbek
 Course: PED 379
 Midterm 2 Project
 -->

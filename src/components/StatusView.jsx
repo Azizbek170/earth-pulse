@@ -1,6 +1,6 @@
 /*
  * File: src/components/StatusView.jsx - message about the current request state
- * Authors: [fill in names]
+ * Authors: Azizbek
  * Course: PED 379
  * Midterm 2 Project
  */

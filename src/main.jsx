@@ -1,6 +1,6 @@
 /*
  * File: src/main.jsx - starts React and loads the stylesheet
- * Authors: [fill in names]
+ * Authors: Azizbek
  * Course: PED 379
  * Midterm 2 Project
  */

@@ -1,6 +1,6 @@
 <!--
 File: docs/visual-audit.md - visual audit of the app and the CSS fixes that came from it
-Authors: [fill in names]
+Authors: Azizbek
 Course: PED 379
 Midterm 2 Project
 -->

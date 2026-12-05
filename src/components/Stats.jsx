@@ -1,6 +1,6 @@
 /*
  * File: src/components/Stats.jsx - simple statistics about the results
- * Authors: [fill in names]
+ * Authors: Azizbek
  * Course: PED 379
  * Midterm 2 Project
  */

@@ -1,6 +1,6 @@
 /*
  * File: src/components/MapView.jsx - world map with earthquake markers and a legend
- * Authors: [fill in names], Adil
+ * Authors: Azizbek, Adil
  * Course: PED 379
  * Midterm 2 Project
  */
