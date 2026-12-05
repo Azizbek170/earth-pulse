@@ -404,7 +404,8 @@ select[aria-invalid='true'] {
 .map-frame {
   position: relative;
   aspect-ratio: 2 / 1;
-  overflow: hidden;
+  /* Visible, so a marker or focus ring at the map edge (the date line) is not cut off. */
+  overflow: visible;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-map);
@@ -416,6 +417,16 @@ select[aria-invalid='true'] {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* The frame no longer clips, so the picture rounds its own corners. */
+.map-image {
+  border-radius: calc(var(--radius-md) - 1px);
+}
+
+/* An SVG hides what is outside its box by default. Markers must not be hidden. */
+.map-layer {
+  overflow: visible;
 }
 
 .map-placeholder {
@@ -450,6 +461,13 @@ select[aria-invalid='true'] {
   stroke-width: 3;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+}
+
+/* The diamond is drawn in map units, so it is tiny on a phone. Scale it around its center.
+   The legend diamond is not inside .map-layer, so it is not affected. */
+.map-layer .city-marker {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* "Loading" label on the map while the status area shows loading. */
@@ -496,6 +514,15 @@ main:has(.status--loading) .map-frame::after {
   flex: none;
   width: 24px;
   height: 24px;
+}
+
+/* On the map only: a see-through fill and a thinner outline let overlapping markers
+   show through each other. The legend swatches keep the full color. */
+.map-layer .depth-shallow,
+.map-layer .depth-medium,
+.map-layer .depth-deep {
+  fill-opacity: 0.7;
+  stroke-width: 1.5;
 }
 
 /* ---------- Legend ---------- */
@@ -694,6 +721,13 @@ main:has(.status--loading) .map-frame::after {
 
   .search {
     padding: var(--space-4);
+  }
+}
+
+/* Phones: the map is about 330px wide, so the city diamond is only 6px. Make it 1.5 times bigger. */
+@media (max-width: 480px) {
+  .map-layer .city-marker {
+    transform: scale(1.5);
   }
 }
 
