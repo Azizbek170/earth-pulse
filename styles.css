@@ -509,6 +509,15 @@ main:has(.status--loading) .map-frame::after {
   height: 24px;
 }
 
+/* On the map only: a see-through fill and a thinner outline let overlapping markers
+   show through each other. The legend swatches keep the full color. */
+.map-layer .depth-shallow,
+.map-layer .depth-medium,
+.map-layer .depth-deep {
+  fill-opacity: 0.7;
+  stroke-width: 1.5;
+}
+
 /* ---------- Legend ---------- */
 
 .legend {
