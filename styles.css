@@ -463,6 +463,13 @@ select[aria-invalid='true'] {
   pointer-events: none;
 }
 
+/* The diamond is drawn in map units, so it is tiny on a phone. Scale it around its center.
+   The legend diamond is not inside .map-layer, so it is not affected. */
+.map-layer .city-marker {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 /* "Loading" label on the map while the status area shows loading. */
 main:has(.status--loading) .map-frame::after {
   content: 'Loading…';
@@ -714,6 +721,13 @@ main:has(.status--loading) .map-frame::after {
 
   .search {
     padding: var(--space-4);
+  }
+}
+
+/* Phones: the map is about 330px wide, so the city diamond is only 6px. Make it 1.5 times bigger. */
+@media (max-width: 480px) {
+  .map-layer .city-marker {
+    transform: scale(1.5);
   }
 }
 
