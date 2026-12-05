@@ -72,3 +72,29 @@ sample-data design mode was removed before final integration.
 | 35 | Empty | A small radius with a high magnitude: radius 50, magnitude 8, the last 30 days. | An "empty" message ("no earthquakes found"). No map markers, no list rows. No error styling. |
 | 36 | Error | Turn the network off (DevTools, Network tab, "Offline"), then press Search. | An error message in the page, not in `alert()`. After the network is back, a new search works. |
 | 37 | Console | Do all rows above with the DevTools Console open. | No red errors that are not handled. |
+
+## 5. Map: zoom, pan, reset and automatic fit
+
+Use these searches (last 365 days unless written otherwise). Markers must always be in the real
+place of the earthquake: nothing is moved away from its coordinates.
+
+| # | Action | Expected result |
+|---|---|---|
+| 38 | Before any search, look at the map. | The whole world, "Zoom 100%". |
+| 39 | Search Almaty, radius 500, magnitude 2.5, limit 100. | The map moves by itself to the search area (a dashed outline). The label says "Zoom 800%". All markers and the city diamond are inside the map. |
+| 40 | Search Almaty, radius 50, magnitude 2. | The same zoom limit (800%). The dashed outline is small and in the middle. |
+| 41 | Search Tokyo, radius 5000, magnitude 2.5, limit 500. | The whole world ("Zoom 100%"). Markers on the date line are whole, both on the left and on the right edge. The dashed outline is cut at the edges, with no line across the map. |
+| 42 | Click **+** three times, then **−** once. | The zoom label changes (100%, 200%, 400%, 800% at most). The markers keep the same size on the screen. The map never goes over 800% or under 100%. |
+| 43 | Click **Reset view** after you zoomed and moved the map. | The map returns to the area of the last search. Before the first search it returns to the whole world. |
+| 44 | Drag the map with the mouse (zoomed in). | The map moves with the pointer. At 100% it does not move. |
+| 45 | Click on the map area (or Tab to it), press the arrow keys. | The map moves by a fifth of what is visible. The page does not scroll. |
+| 46 | With the focus on the map, press `+` and `-`. | The map zooms in and out. |
+| 47 | Tab through the toolbar. | Order: **+**, **−**, **Reset view**, the map area, then the markers. Each one shows a visible focus ring. Space and Enter press the buttons. |
+| 48 | Zoom in, then Tab to a marker that is outside the visible part. | The map moves so that the marker is visible with its focus ring. |
+| 49 | Zoom in, then run a new search. | The map moves to the new search area again. |
+| 50 | Compare the legend circles (M 2, M 4, M 6) with markers of the same magnitude. At 360 px and at 1440 px. | The sizes match, at every zoom. |
+| 51 | Turn on "reduce motion" in the system settings and click **+**. | The map jumps at once, without the animation. |
+| 52 | On a phone (or a touch emulator) at 100%, swipe up and down over the map. | The page scrolls. When zoomed in, a finger drags the map, and the page scrolls when you swipe outside the map. |
+| 53 | Look at the page at 360 px wide. | No horizontal scroll. The toolbar buttons are at least 44 px high. |
+| 54 | Search with the network off (DevTools "Offline"). | The error message appears. The map shows the area of the search and no markers. |
+| 55 | Search Almaty, radius 50, magnitude 9 (no earthquakes). | The "empty" message. The map moves to the area, with no markers. |

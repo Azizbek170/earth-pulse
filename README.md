@@ -42,6 +42,9 @@ Planned for this project:
 
 - Search by city, radius, minimum magnitude and date range
 - World map with markers (size shows magnitude, color and outline show depth)
+- Map zoom (buttons, `+` and `-` keys, 100% to 800%) and pan (drag or arrow keys). Markers keep the same
+  size on the screen at every zoom. After a search the map moves to the search area, and
+  **Reset view** returns to it (before the first search it shows the whole world)
 - List of earthquakes
 - Simple statistics: count, strongest, closest, average depth
 - Loading, success, empty and error states
@@ -113,6 +116,24 @@ position of two or three cities. I also have to be able to explain `fetch` with 
 `response.ok`, `AbortController`, the projection formula, the haversine formula, the GeoJSON
 coordinate order and the React effect cleanup.
 
+### Map zoom, pan and automatic fit (branch `feature/map-zoom-pan`)
+
+- **Before this session:** the first version of the zoom and pan, the search radius outline and
+  `layoutMarkers` was in the working folder as uncommitted edits. Claude Code committed them
+  without changes, in separate commits. The member who wrote or generated them must say here
+  how (by hand, or with which tool). This text does not claim either.
+- **Claude Code, in this session:** found the defects with a headless browser and fixed them. It
+  wrote `fitBounds` and `radiusOutlinePath` with their tests in `src/lib/geo.js`, the margin and
+  the zoom limit in the viewport helpers, the rewrite of `MapView.jsx` (marker sizes divided by the
+  zoom, automatic fit after a search, the animation that respects reduced motion, keyboard
+  control, the toolbar above the map), the related CSS in `styles.css`, the removal of
+  `layoutMarkers` and this text, `docs/visual-audit.md` and `docs/test-checklist.md`. It made
+  the commits under my Git account (commits name Claude as co-author).
+- **Decided by the member:** the rules (constant marker size, automatic fit with about 15%
+  room, markers never moved from their real position) and the order of the work.
+- **Still to do by hand:** check the new map on a real phone and with a keyboard, and be able to
+  explain the projection at a zoom, `fitBounds` and why the marker radius is divided by the zoom.
+
 ## Design link
 
 [Earth Pulse in Figma](https://www.figma.com/design/doVXWP7Fp5gYIZd0TKlfd0)
@@ -137,8 +158,9 @@ Role C covers the data and the result area:
   statistics.
 - `src/hooks/useEarthquakes.js`: request state (idle, loading, success, empty, error) and
   cancellation of the previous request with `AbortController`.
-- `src/components/MapView.jsx`: SVG markers on the Natural Earth image. The hook also returns
-  the searched `city`, and `MapView` has an optional `city` prop for the city marker.
+- `src/components/MapView.jsx`: SVG markers on the Natural Earth image, zoom and pan, and the
+  automatic fit to the search area. The hook also returns the searched `city` and `radiusKm`,
+  and `MapView` has optional `city` and `radiusKm` props for the city marker and the search outline.
 - Tests: `npm test` runs `src/lib/usgs.test.js` and `src/lib/geo.test.js`. The tests replace
   `fetch` with a fake, so they do not use the network.
 
