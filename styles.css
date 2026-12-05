@@ -436,13 +436,10 @@ select[aria-invalid='true'] {
 /* Classes for the markers that member C draws. */
 .map-layer {
   cursor: grab;
-  /* A finger can scroll the page over the map and pinch to zoom the page. */
+  /* A vertical swipe on the map scrolls the page, at every zoom, so a zoomed map is not a trap.
+     A horizontal swipe drags the map. The browser decides by the first move of the finger. When it
+     takes the gesture for scrolling, it sends pointercancel and the drag stops. */
   touch-action: pan-y pinch-zoom;
-}
-
-/* Zoomed in: a finger drags the map in every direction. The page scrolls from outside the map. */
-.map-frame--zoomed .map-layer {
-  touch-action: none;
 }
 
 .map-frame:focus-visible {
