@@ -90,7 +90,7 @@ saved USGS snapshot of 2026-12-05. The old version was measured in a separate wo
 | all | after a search | The zoom started in the middle of the world, so the results were out of sight. | 2 | `fitBounds`: the map moves to the search area after each search. **Reset view** returns to it. | d569f94, 569cc70 | Fixed |
 | 360 | all with a map | The zoom buttons were on top of the map and covered about 90% of its width, and the markers under them. | 2 | The buttons are above the map, in a row that wraps. | 569cc70 | Fixed |
 | all | Tokyo 5000 km | The search outline crossed the date line and drew long horizontal lines over the whole map. | 2 | `radiusOutlinePath` cuts the outline at the map edges. | d569f94, 569cc70 | Fixed |
-| all | zoomed in | One finger on the map could not scroll the page (`touch-action: none` everywhere). | 2 | `pan-y pinch-zoom` at 100%. `none` only when zoomed in, where the finger drags the map. | 569cc70 | Fixed |
+| 360 | zoomed in (the usual state after a search) | One finger on the map could not scroll the page (`touch-action: none` everywhere). | 2 | `pan-y pinch-zoom` at 100%, `none` only when zoomed in, where the finger drags the map. Tested with real touch events at 360 px: over the map the page scrolled 132 px at 100%, but 0 px when zoomed in. Outside the map it scrolls (128 px). | 569cc70 | Partly fixed. Open: after a search the map is zoomed, so a swipe that starts on it moves the map, not the page. The member must choose the behavior. |
 | all | any | The map picture had lost its description when it moved into the SVG, and the "Reset map view" label did not contain the visible text "Reset view". | 3 | The picture has `role="img"` and the old text. The button name is its visible text. | 569cc70 | Fixed |
 | all | zoom 800% | The picture (2048 px wide) is blurry at the highest zoom. | 3 | The zoom limit is 8x. At 8x each picture pixel is about 4 screen pixels. | 569cc70 | Limit chosen, not fixed |
 | 360, 390 | Tokyo 500 events | Markers are small (smallest 5.5 px wide at 360 px). The size formula must not change. | 3 | None. The list shows every event. | - | Not fixed |
@@ -121,7 +121,7 @@ outside the visible part is brought into view when it gets the focus. With "redu
 jumps, without it the move takes 250 ms. The console had no errors or warnings, except the blocked
 request in the error state.
 
-Not checked here: a real touch screen (only the computed `touch-action` was read), pinch zoom,
+Not checked here: a real touch screen (only emulated touch events were used), pinch zoom,
 Firefox and Safari, a screen reader reading the zoom label, forced-colors mode with the new toolbar.
 The Tokyo date line cluster (about 290 events within a few pixels) still forms a dark disc, as in the first audit.
 
