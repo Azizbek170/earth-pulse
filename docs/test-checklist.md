@@ -94,7 +94,7 @@ place of the earthquake: nothing is moved away from its coordinates.
 | 49 | Zoom in, then run a new search. | The map moves to the new search area again. |
 | 50 | Compare the legend circles (M 2, M 4, M 6) with markers of the same magnitude. At 360 px and at 1440 px. | The sizes match, at every zoom. |
 | 51 | Turn on "reduce motion" in the system settings and click **+**. | The map jumps at once, without the animation. |
-| 52 | On a phone (or a touch emulator) at 100%, swipe up and down over the map. | The page scrolls. When zoomed in, a finger drags the map, and the page scrolls when you swipe outside the map. |
+| 52 | On a phone (or a touch emulator), at any zoom, swipe up or down with a finger that starts on an empty part of the map. Then swipe left or right. | The up and down swipe scrolls the page (the map may move a few pixels before the scroll starts). The left and right swipe drags the map and the page does not scroll. A swipe that starts on a marker does not drag the map. For vertical moves of the map use the arrow keys (keyboard) or the buttons. |
 | 53 | Look at the page at 360 px wide. | No horizontal scroll. The toolbar buttons are at least 44 px high. |
 | 54 | Search with the network off (DevTools "Offline"). | The error message appears. The map shows the area of the search and no markers. |
 | 55 | Search Almaty, radius 50, magnitude 9 (no earthquakes). | The "empty" message. The map moves to the area, with no markers. |
