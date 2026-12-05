@@ -428,6 +428,11 @@ select[aria-invalid='true'] {
 }
 
 /* Classes for the markers that member C draws. */
+.map-layer {
+  cursor: grab;
+  touch-action: none;
+}
+
 .map-layer [role='button'] {
   cursor: pointer;
 }
@@ -435,6 +440,97 @@ select[aria-invalid='true'] {
 .map-layer [tabindex]:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.map-frame--dragging .map-layer {
+  cursor: grabbing;
+}
+
+.map-controls {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+
+.map-controls button {
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-controls button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.map-zoom {
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.search-radius {
+  fill: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.marker-leader {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.legend__radius {
+  width: 24px;
+  height: 0;
+  border-top: 2px dashed var(--color-accent);
+}
+
+@media (forced-colors: active) {
+  .map-controls,
+  .map-controls button {
+    border-color: ButtonText;
+    background: Canvas;
+    color: ButtonText;
+  }
+
+  .search-radius,
+  .marker-leader {
+    stroke: CanvasText;
+  }
+
+  .search-radius {
+    fill: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-layer,
+  .map-controls button {
+    transition: none;
+  }
 }
 
 .city-marker {
