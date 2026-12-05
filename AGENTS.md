@@ -1,3 +1,10 @@
+<!--
+File: AGENTS.md - rules for AI assistants that work in this repository
+Authors: Azizbek, Birzhan, Adil
+Course: PED 379
+Midterm 2 Project
+-->
+
 # AGENTS.md - Earth Pulse (PED 379, Midterm 2)
 
 Instructions for any AI assistant (Claude Code) that works in this repository.
@@ -7,7 +14,7 @@ Instructions for any AI assistant (Claude Code) that works in this repository.
 Earth Pulse is an educational web app. The user picks a city, a radius, a minimum magnitude and a date range. The app requests earthquakes from the USGS Earthquake Catalog API and shows them on a world map (SVG markers), in a list and in simple statistics.
 It is a learning tool, not an alert system. Keep this disclaimer visible in the UI.
 
-Group: [Member A], [Member B], [Member C]. Course: PED 379, section [section].
+Group: Azizbek (A), Birzhan (B), Adil (C). Course: PED 379, Midterm 2 Project, SDU, section [fill in].
 
 ## Stack (strict)
 
@@ -23,9 +30,10 @@ Group: [Member A], [Member B], [Member C]. Course: PED 379, section [section].
 - styles.css
 - src/main.jsx, src/App.jsx
 - src/components/ (SearchForm, StatusView, MapView, EventList, Stats)
-- src/hooks/useEarthquakes.js
-- src/lib/ (validators.js, geo.js, usgs.js) - plain JS, no React inside
-- assets/images/
+- src/hooks/ (useEarthquakes.js, useSearchForm.js)
+- src/lib/ (validators.js, geo.js, usgs.js, cities.js) - plain JS, no React inside. Tests are the `*.test.js` files next to them (`npm test`).
+- assets/images/ (map), assets/fonts/ (Inter, OFL license)
+- docs/ (design notes and PNGs, test checklist, verification and audit reports, contributions)
 - README.md, AGENTS.md
 
 ## Assignment rules (all are graded)
@@ -50,6 +58,8 @@ Group: [Member A], [Member B], [Member C]. Course: PED 379, section [section].
 - Cancel the previous request with AbortController (cleanup in useEffect).
 - Projection: x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H.
 - Distance to the city: haversine formula.
+- Map zoom and pan change only the SVG viewBox. Marker, ring and city diamond sizes are divided by the zoom, so they stay the same on the screen. Markers are always at their real projected position: never move them apart. Zoom is limited to 100%-800%. The 32 unit margin around the map is in `MapView.jsx` and `--map-view-width/height` in `styles.css`; keep them equal.
+- After a search the map moves to the search area (`fitBounds` in `src/lib/geo.js`). The area outline is cut at the date line (`radiusOutlinePath`).
 
 ## Validation
 
