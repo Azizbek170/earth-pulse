@@ -104,7 +104,7 @@ Run in Chromium at 1440 px with the real app and saved USGS answers.
 |---|---|---|
 | Public repository | passed | `gh repo view --json visibility` returned `PUBLIC` (see the final report for the command output). |
 | Pull requests | passed | `gh pr list --state all`: pull requests 1 to 9 are merged. This documentation pull request is the last one. |
-| Three authors in Git | passed | `git shortlog -sne origin/main --no-merges`: Azizbek170 26, Adil 8, Birzhan 6 commits. Details in `docs/contributions.md`. |
+| Three authors in Git | passed | `git shortlog -sne origin/main --no-merges` at `1240bc7`: Azizbek170 26, Adil 8, Birzhan 6 commits (three authors, each with at least 3 commits). Later commits are only the documentation commits of pull requests #10 and #11, all by Azizbek170. Details in `docs/contributions.md`. |
 | Submission archive | not checked here | The archive is made after this file is merged and is not committed. Its checks (file list, no `node_modules`, `.git`, `.env` or `dist`, `npm ci`, `npm test`, `npm run build`, sha256) are in the final report, not here, because the hash of an archive cannot be written inside the archive. |
 
 ## Things left for the members

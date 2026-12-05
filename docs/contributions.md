@@ -8,8 +8,9 @@ Midterm 2 Project
 # Contributions by author
 
 All numbers come from `git log` and `git shortlog` of `origin/main` at commit `1240bc7`
-(merge of pull request #9), before the final documentation commits. Merge commits are not counted
-as contributions. Run the commands at the end of this file to repeat the numbers.
+(merge of pull request #9), before the final documentation pull requests #10 and #11. Those add
+only documentation and comment commits under `Azizbek170`, and they are not counted below.
+Merge commits are not counted as contributions. Run the commands at the end of this file to repeat the numbers.
 
 ## Read this first
 
