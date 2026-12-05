@@ -64,3 +64,64 @@ No bigger hit area was added. Reasons:
 - Contrast of marker outlines against the map picture (a 3:1 rule for graphics) was judged by eye, not measured.
 - Not tested: page zoom of 200%, forced-colors mode, a real screen reader, touch hardware, real network slowness (the delay was simulated).
 - The USGS data is a snapshot from 2026-12-05. Other days have other clusters.
+
+## Map zoom, pan and automatic fit (branch `feature/map-zoom-pan`)
+
+The zoom, pan and search outline code was in the working folder as uncommitted edits. It was
+committed first (`bb5ed72`, `33b9bbe`, `ee98aac`, `c67773c`), then `origin/main` (PR #7) was merged
+(`a64ccb5`), then the defects below were fixed.
+
+Merge: `styles.css` merged without a text conflict, but two PR #7 rules do not work with zoom.
+Kept: `fill-opacity: 0.7`, `stroke-width: 1.5` for map markers, the bigger city diamond at 480 px and
+below. Changed: `overflow: visible` on `.map-frame` and `.map-layer`. With a zoom made by `viewBox`,
+it drew the picture over the whole page. Both are `overflow: hidden` again. The "markers on the date
+line are not cut" goal is kept in another way: the visible area has a 32 map unit margin around the map.
+
+How it was checked: Chromium 159, 360, 390, 768 and 1440 px, 12 states (world, Almaty 500 km M2.5,
+Almaty 1000 km M3, Tokyo 5000 km M2.5 with 500 events, Almaty 50 km M2, three clicks on +, then -,
+reset, arrow keys, a new search, marker sizes at 100%, 200% and 400%, a keyboard run). The data is a
+saved USGS snapshot of 2026-12-05. The old version was measured in a separate worktree.
+
+| Size | State | Defect | Priority | Fix | Commit | Status |
+|---|---|---|---|---|---|---|
+| all | any zoom | The zoomed picture was drawn over the whole page (the map frame did not clip) and caught the clicks: the Search button could not be pressed after zooming. | 1 | `overflow: hidden` on the frame and the SVG, with a margin around the map. | 569cc70 | Fixed |
+| all | zoom 200%, Almaty 500 km | Markers grew with the zoom: 42 to 55 px wide at 1440 px (the legend says 17 to 34 px). | 2 | Marker, ring and city diamond sizes are divided by the zoom. | 569cc70 | Fixed |
+| all | zoom 200%, Almaty 500 km | `layoutMarkers` moved markers up to 91 px from their real place and drew dashed lines to them. | 2 | Not used any more, then removed. Markers are at the real projection (largest difference measured: 0 px). | 569cc70, 01c0ec8 | Fixed |
+| all | after a search | The zoom started in the middle of the world, so the results were out of sight. | 2 | `fitBounds`: the map moves to the search area after each search. **Reset view** returns to it. | d569f94, 569cc70 | Fixed |
+| 360 | all with a map | The zoom buttons were on top of the map and covered about 90% of its width, and the markers under them. | 2 | The buttons are above the map, in a row that wraps. | 569cc70 | Fixed |
+| all | Tokyo 5000 km | The search outline crossed the date line and drew long horizontal lines over the whole map. | 2 | `radiusOutlinePath` cuts the outline at the map edges. | d569f94, 569cc70 | Fixed |
+| all | zoomed in | One finger on the map could not scroll the page (`touch-action: none` everywhere). | 2 | `pan-y pinch-zoom` at 100%. `none` only when zoomed in, where the finger drags the map. | 569cc70 | Fixed |
+| all | any | The map picture had lost its description when it moved into the SVG, and the "Reset map view" label did not contain the visible text "Reset view". | 3 | The picture has `role="img"` and the old text. The button name is its visible text. | 569cc70 | Fixed |
+| all | zoom 800% | The picture (2048 px wide) is blurry at the highest zoom. | 3 | The zoom limit is 8x. At 8x each picture pixel is about 4 screen pixels. | 569cc70 | Limit chosen, not fixed |
+| 360, 390 | Tokyo 500 events | Markers are small (smallest 5.5 px wide at 360 px). The size formula must not change. | 3 | None. The list shows every event. | - | Not fixed |
+| all | Tokyo 500 events | Many markers cover each other (45150 pairs overlap by more than half at 100% zoom). Real positions are kept on purpose, with a see-through fill. | 3 | None. | - | Not fixed |
+
+Measured on the state of the screenshot (Almaty, radius 500, magnitude 2.5, zoom 200%, 45 events in the
+last 365 days; the same view in both versions):
+
+| | Before | After |
+|---|---|---|
+| Marker width at 1440 px | 42 to 55 px | 20 to 26 px |
+| Marker width at 360 px | 14 to 18 px | 6 to 9 px |
+| Largest distance from the real position | 91 px | 0 px |
+| Dashed lines from displaced markers | 8 | 0 |
+| Pairs that overlap by more than half | 314 | 176 |
+| Pairs that overlap by more than half, after the automatic fit (800%) | - | 21 |
+| Legend circles (M 2, M 4, M 6) at 1440 px | 17.9, 25.8, 33.7 px | 16.9, 24.4, 31.8 px |
+
+Checks after the fixes (all pass, on all four sizes): the marker size does not change at 100%,
+200% and 400% (difference under 1 px); every marker center is at the expected projection of its
+latitude and longitude (largest difference 0 px); after the automatic fit all events of the
+Almaty searches (45, 27 and 1) are in the visible area; the number of markers is the number of
+events (also 500 for Tokyo); the legend circles match the markers (formula and measured marker
+size); no horizontal scroll; the toolbar buttons are 44 x 44 px at 360 px. The keyboard run:
+Tab goes to **+**, **−**, **Reset view**, the map area and then the markers; Enter and Space press
+the buttons; the arrow keys move the map by a fifth of the visible part; `+` and `-` zoom; a marker
+outside the visible part is brought into view when it gets the focus. With "reduce motion" the map
+jumps, without it the move takes 250 ms. The console had no errors or warnings, except the blocked
+request in the error state.
+
+Not checked here: a real touch screen (only the computed `touch-action` was read), pinch zoom,
+Firefox and Safari, a screen reader reading the zoom label, forced-colors mode with the new toolbar.
+The Tokyo date line cluster (about 290 events within a few pixels) still forms a dark disc, as in the first audit.
+
