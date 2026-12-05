@@ -1,6 +1,6 @@
 /*
  * File: src/hooks/useEarthquakes.js - loads earthquake data and keeps the request state
- * Authors: Adil
+ * Authors: Adil, Azizbek
  * Course: PED 379
  * Midterm 2 Project
  */

@@ -1,6 +1,6 @@
 /*
  * File: src/lib/geo.test.js - tests for the geo math and the statistics
- * Authors: Adil
+ * Authors: Adil, Azizbek
  * Course: PED 379
  * Midterm 2 Project
  */

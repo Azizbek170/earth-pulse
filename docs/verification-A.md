@@ -1,6 +1,6 @@
 <!--
 File: docs/verification-A.md - checks of member A's work (design, markup, CSS, accessibility)
-Authors: [fill in names]
+Authors: Azizbek
 Course: PED 379
 Midterm 2 Project
 -->

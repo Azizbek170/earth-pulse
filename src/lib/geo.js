@@ -1,6 +1,6 @@
 /*
  * File: src/lib/geo.js - map projection, distance, marker size, depth class and stats
- * Authors: Adil
+ * Authors: Adil, Azizbek
  * Course: PED 379
  * Midterm 2 Project
  */

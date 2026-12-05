@@ -1,6 +1,6 @@
 <!--
 File: docs/design/design-decisions.md - why the design looks this way
-Authors: [fill in names]
+Authors: Azizbek
 Course: PED 379
 Midterm 2 Project
 -->
